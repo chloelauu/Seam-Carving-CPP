@@ -19,3 +19,7 @@ struct EnergyMap {
 
 // Sobel energy |Gx| + |Gy| on the grayscale image.
 EnergyMap compute_energy(const Image& image);
+
+// Same result as compute_energy(image), but only rescores the pixels beside the removed seam.
+// image is the picture after the seam was removed, old_energy is from before.
+EnergyMap update_energy(const Image& image, const EnergyMap& old_energy, const std::vector<int>& seam);

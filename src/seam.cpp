@@ -75,21 +75,24 @@ Image transpose(const Image& image) {
     return result;
 }
 
+// Removes vertical seams until the image reaches the target width.
+static Image shrink_width(Image image, int target_width) {
+    EnergyMap energy = compute_energy(image);
+    while (image.width > target_width) {
+        const Seam seam = find_vertical_seam(energy);
+        image = remove_vertical_seam(image, seam);
+        energy = update_energy(image, energy, seam);
+    }
+    return image;
+}
+
 // Removes seams until the image reaches the target size.
 Image carve(const Image& image, int target_width, int target_height) {
     if (target_width < 1 || target_width > image.width || target_height < 1 || target_height > image.height) {
         throw std::invalid_argument("Target size must be between 1 and the image size");
     }
 
-    Image result = image;
-    while (result.width > target_width) {
-        result = remove_vertical_seam(result, find_vertical_seam(compute_energy(result)));
-    }
-
-    // turn the image on its side so its height becomes the width
-    result = transpose(result);
-    while (result.width > target_height) {
-        result = remove_vertical_seam(result, find_vertical_seam(compute_energy(result)));
-    }
-    return transpose(result);
+    // turn the image on its side for the second pass, so its height becomes the width
+    const Image narrowed = shrink_width(image, target_width);
+    return transpose(shrink_width(transpose(narrowed), target_height));
 }

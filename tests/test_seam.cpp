@@ -66,3 +66,21 @@ TEST_CASE("carve rejects bad sizes") {
     CHECK_THROWS_AS(carve(Image(4, 4), 0, 4), std::invalid_argument);
     CHECK_THROWS_AS(carve(Image(4, 4), 5, 4), std::invalid_argument);
 }
+
+TEST_CASE("updating the energy matches a full recompute") {
+    // a made-up image with lots of variation
+    Image image(12, 9);
+    unsigned value = 1;
+    for (auto& pixel : image.pixels) {
+        value = value * 1103515245u + 12345u;
+        pixel = static_cast<std::uint8_t>(value >> 16);
+    }
+
+    EnergyMap energy = compute_energy(image);
+    while (image.width > 1) {
+        const Seam seam = find_vertical_seam(energy);
+        image = remove_vertical_seam(image, seam);
+        energy = update_energy(image, energy, seam);
+        CHECK(energy.values == compute_energy(image).values);
+    }
+}
