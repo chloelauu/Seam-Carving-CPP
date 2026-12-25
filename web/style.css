@@ -50,7 +50,18 @@ canvas { display: block; }
 .sliders { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.5rem 1rem; align-items: center; }
 .sliders label { font-weight: 500; }
 output { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
-input[type="range"] { width: 100%; height: 1.75rem; margin: 0; accent-color: var(--blue); }
+/* drawn by hand so the sliders look the same in every browser */
+input[type="range"] {
+  appearance: none; -webkit-appearance: none;
+  width: 100%; height: 1.75rem; margin: 0; background: transparent; cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: #c5caf3; }
+input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: #c5caf3; }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px;
+  border: 0; border-radius: 50%; background: var(--blue);
+}
+input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--blue); }
 input[type="checkbox"] { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--blue); }
 
 .buttons, .options, .photos { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
