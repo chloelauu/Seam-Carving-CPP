@@ -19,20 +19,20 @@ EnergyMap trap_grid() {
 }
 } // namespace
 
-TEST_CASE("DP finds the best seam where greedy would not" * doctest::skip()) {
+TEST_CASE("DP finds the best seam where greedy would not") {
     CHECK(find_vertical_seam(trap_grid()) == Seam{3, 3, 3});
 }
 
-TEST_CASE("ties pick the leftmost seam" * doctest::skip()) {
+TEST_CASE("ties pick the leftmost seam") {
     CHECK(find_vertical_seam(EnergyMap(3, 3)) == Seam{0, 0, 0});
 }
 
-TEST_CASE("seam cost adds up the seam's pixels" * doctest::skip()) {
+TEST_CASE("seam cost adds up the seam's pixels") {
     CHECK(seam_cost(trap_grid(), Seam{3, 3, 3}) == doctest::Approx(6.0));
     CHECK(seam_cost(trap_grid(), Seam{0, 0, 0}) == doctest::Approx(19.0));
 }
 
-TEST_CASE("removing a seam drops the right pixel in each row" * doctest::skip()) {
+TEST_CASE("removing a seam drops the right pixel in each row") {
     Image image(3, 2);
     for (int row = 0; row < 2; ++row)
         for (int col = 0; col < 3; ++col) image.at(row, col, 0) = static_cast<std::uint8_t>(row * 10 + col);
@@ -46,7 +46,7 @@ TEST_CASE("removing a seam drops the right pixel in each row" * doctest::skip())
     CHECK(result.at(1, 1, 0) == 12);
 }
 
-TEST_CASE("transpose swaps rows and columns" * doctest::skip()) {
+TEST_CASE("transpose swaps rows and columns") {
     Image image(3, 2);
     image.at(0, 2, 1) = 77;
     const Image result = transpose(image);
@@ -56,13 +56,13 @@ TEST_CASE("transpose swaps rows and columns" * doctest::skip()) {
     CHECK(transpose(result).pixels == image.pixels);
 }
 
-TEST_CASE("carve reaches the target size" * doctest::skip()) {
+TEST_CASE("carve reaches the target size") {
     const Image result = carve(Image(6, 5), 4, 3);
     CHECK(result.width == 4);
     CHECK(result.height == 3);
 }
 
-TEST_CASE("carve rejects bad sizes" * doctest::skip()) {
+TEST_CASE("carve rejects bad sizes") {
     CHECK_THROWS_AS(carve(Image(4, 4), 0, 4), std::invalid_argument);
     CHECK_THROWS_AS(carve(Image(4, 4), 5, 4), std::invalid_argument);
 }
