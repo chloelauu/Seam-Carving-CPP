@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seam Carver | Chloe Lau</title>
+  <meta name="description" content="Resize a photo by removing its least important pixels. Written in C++ and running in your browser.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <a class="back" href="https://chloe-gportfolio.netlify.app">&lsaquo; Chloe's portfolio</a>
+      <h1>Seam Carver</h1>
+      <p>Make a photo smaller without squashing what's in it. Drag a slider and watch the least important pixels disappear.</p>
+      <a class="button" href="https://github.com/chloelauu/Seam-Carving-CPP">View the code here!</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" aria-label="Demo">
+      <div class="stage">
+        <figure>
+          <figcaption>Seam carving</figcaption>
+          <div class="frame"><canvas id="carved" role="img" aria-label="Photo resized with seam carving"></canvas></div>
+        </figure>
+        <figure>
+          <figcaption>Normal scaling</figcaption>
+          <div class="frame"><canvas id="scaled" role="img" aria-label="Same photo resized by normal scaling"></canvas></div>
+        </figure>
+      </div>
+
+      <p id="status" class="status" role="status">Loading&hellip;</p>
+
+      <div class="controls">
+        <div class="sliders">
+          <label for="width">Width <output id="width-value"></output></label>
+          <input id="width" type="range" disabled>
+          <label for="height">Height <output id="height-value"></output></label>
+          <input id="height" type="range" disabled>
+        </div>
+
+        <div class="buttons">
+          <button id="play" class="primary" disabled>Watch it shrink</button>
+          <button id="reset" disabled>Reset</button>
+          <button id="save" disabled>Save image</button>
+        </div>
+
+        <div class="options">
+          <label><input id="show-energy" type="checkbox"> Show energy map</label>
+          <label><input id="show-seam" type="checkbox" checked> Show seams in red</label>
+        </div>
+
+        <div class="photos">
+          <button class="photo" data-src="photos/rocket.jpg" aria-pressed="true"><img src="photos/rocket.jpg" alt="Rocket launch"></button>
+          <button class="photo" data-src="photos/coffee.jpg" aria-pressed="false"><img src="photos/coffee.jpg" alt="Cup of coffee"></button>
+          <label class="upload">Use your own photo<input id="upload" type="file" accept="image/*"></label>
+        </div>
+        <p class="note">Your photo stays on your device. Large photos are shrunk to 640 pixels first so it runs smoothly.</p>
+      </div>
+    </section>
+
+    <section class="text">
+      <h2>How it works</h2>
+      <p><strong>Score every pixel.</strong> Pixels that look different from their neighbours get a high score, because they're probably an edge. Turn on the energy map to see the scores: bright means important.</p>
+      <p><strong>Find the cheapest path.</strong> A seam is a line of touching pixels from one side of the photo to the other. Dynamic programming finds the one with the lowest total score.</p>
+      <p><strong>Remove it and repeat.</strong> Each seam makes the photo one pixel smaller. Only the pixels beside it need a new score.</p>
+      <h2>Where it struggles</h2>
+      <p>It only sees edges, not objects. Try the coffee cup: once the plain areas run out, seams start cutting through the cup and its shape bends. Faces have the same problem.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>C++20 compiled to WebAssembly. Based on work by Shai Avidan and Ariel Shamir (2007).</p>
+    <p>Photos: rocket by SpaceX (public domain), coffee by Rachel Michetti, courtesy of Pikolo Espresso Bar (CC0).</p>
+  </footer>
+
+  <script src="seamcarver.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

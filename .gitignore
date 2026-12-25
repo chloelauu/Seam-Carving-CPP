@@ -3,3 +3,6 @@ out/
 .vs/
 .vscode/
 output*.png
+build-web/
+web/seamcarver.js
+web/seamcarver.wasm

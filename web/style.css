@@ -1,0 +1,89 @@
+:root {
+  --blue: #3239a5;
+  --blue-dark: #262c86;
+  --ink: #15172b;
+  --muted: #565a75;
+  --page: #eff2f7;
+  --line: #d5dae6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 1rem/1.6 "DM Sans", system-ui, sans-serif;
+}
+
+.wrap { width: min(1080px, 100% - 2rem); margin-inline: auto; }
+
+.hero { background: var(--blue); color: #fff; padding: 1.75rem 0 8rem; }
+.hero h1 { margin: 0.5rem 0 0.25rem; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.15; }
+.hero p { margin: 0 0 1.25rem; max-width: 36rem; }
+.back { color: #fff; font-size: 0.9rem; text-decoration: none; }
+.back:hover { text-decoration: underline; }
+.button {
+  display: inline-block; padding: 0.55rem 1.2rem; border-radius: 6px;
+  background: #fff; color: var(--blue); font-weight: 700; text-decoration: none;
+}
+.button:hover { background: #e4e7fb; }
+
+.panel {
+  margin-top: -6rem; padding: 1.25rem; border-radius: 10px;
+  background: #fff; box-shadow: 0 16px 40px rgb(21 23 43 / 0.16);
+}
+
+.stage { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+figure { margin: 0; min-width: 0; }
+figcaption { margin-bottom: 0.4rem; font-weight: 700; }
+/* the frame keeps the original photo's shape, so the page doesn't jump while the photo shrinks */
+.frame {
+  display: grid; place-items: center; aspect-ratio: var(--shape, 3 / 2);
+  border-radius: 6px; background: var(--page); overflow: hidden;
+}
+canvas { display: block; }
+
+.status { margin: 0.75rem 0 1rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.controls { display: grid; gap: 1.1rem; }
+.sliders { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.5rem 1rem; align-items: center; }
+.sliders label { font-weight: 500; }
+output { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; height: 1.75rem; margin: 0; accent-color: var(--blue); }
+input[type="checkbox"] { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--blue); }
+
+.buttons, .options, .photos { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.options { gap: 0.75rem 1.5rem; }
+.options label { display: flex; gap: 0.5rem; align-items: center; }
+
+button, .upload {
+  padding: 0.55rem 1.1rem; border: 1px solid var(--blue); border-radius: 6px;
+  background: #fff; color: var(--blue); font: inherit; font-weight: 700; cursor: pointer;
+}
+button:hover, .upload:hover { background: #eceefb; }
+button.primary { background: var(--blue); color: #fff; }
+button.primary:hover { background: var(--blue-dark); }
+button:disabled { opacity: 0.5; cursor: default; }
+:focus-visible, .upload:focus-within { outline: 3px solid #f2a33a; outline-offset: 2px; }
+
+.photo { width: 88px; height: 60px; padding: 0; overflow: hidden; border: 2px solid transparent; }
+.photo[aria-pressed="true"] { border-color: var(--blue); box-shadow: 0 0 0 2px #c5caf3; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.upload { position: relative; }
+.note { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+.text { max-width: 42rem; margin: 3rem auto; }
+.text h2 { margin: 2rem 0 0.5rem; color: var(--blue); font-size: 1.35rem; }
+.text h2::before { content: ""; display: block; width: 32px; height: 3px; margin-bottom: 0.75rem; background: var(--blue); }
+.text p { margin: 0 0 0.9rem; }
+
+footer { padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+footer p { margin: 0; }
+
+@media (max-width: 640px) {
+  .stage { grid-template-columns: 1fr; }
+  .sliders { grid-template-columns: 1fr; gap: 0.2rem; }
+  .sliders input { margin-bottom: 0.5rem; }
+}
